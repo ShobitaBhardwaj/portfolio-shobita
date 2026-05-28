@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shobita Bhardwaj | Software Developer</title>
+  <meta
+    name="description"
+    content="Portfolio of Shobita Bhardwaj, a software developer focused on AI, backend systems, security, and full-stack products."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #07090f;
+      --panel: rgba(16, 21, 33, 0.78);
+      --panel-strong: rgba(22, 30, 47, 0.94);
+      --text: #f7fbff;
+      --muted: #9aa9bd;
+      --line: rgba(255, 255, 255, 0.13);
+      --cyan: #41e7ff;
+      --green: #83ffb8;
+      --coral: #ff7665;
+      --yellow: #ffe177;
+      --shadow: 0 24px 90px rgba(0, 0, 0, 0.48);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(65, 231, 255, 0.17), transparent 28rem),
+        radial-gradient(circle at 88% 8%, rgba(255, 118, 101, 0.14), transparent 24rem),
+        linear-gradient(135deg, #07090f 0%, #101521 55%, #080a10 100%);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      content: "";
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 80%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    #matrix {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      opacity: 0.22;
+    }
+
+    .cursor-glow {
+      position: fixed;
+      z-index: -1;
+      width: 28rem;
+      height: 28rem;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(65, 231, 255, 0.18), transparent 68%);
+      transform: translate(-50%, -50%);
+      transition: opacity 180ms ease;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 18px 0;
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow);
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      padding: 7px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(7, 9, 15, 0.62);
+    }
+
+    .nav-links a {
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.1);
+      outline: none;
+    }
+
+    .section-shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      gap: 34px;
+      align-items: center;
+      min-height: calc(100vh - 86px);
+      padding: 42px 0 72px;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--green);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 880px;
+      margin-bottom: 20px;
+      font-size: clamp(3rem, 6vw, 4.95rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      max-width: 780px;
+      margin-bottom: 0;
+      font-size: clamp(2rem, 4vw, 4rem);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      font-size: 1.35rem;
+      letter-spacing: 0;
+    }
+
+    .hero-text {
+      max-width: 720px;
+      color: #c8d3e1;
+      font-size: 1.06rem;
+      line-height: 1.68;
+    }
+
+    .hero-actions,
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .button,
+    .contact-links a,
+    .text-link,
+    .repo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-weight: 800;
+    }
+
+    .button.primary {
+      color: #041015;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--cyan), var(--green));
+    }
+
+    .button.secondary,
+    .contact-links a,
+    .text-link,
+    .repo-link {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .button:hover,
+    .contact-links a:hover,
+    .text-link:hover,
+    .repo-link:hover {
+      transform: translateY(-2px);
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .terminal-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(180deg, rgba(16, 21, 33, 0.86), rgba(7, 9, 15, 0.92));
+      box-shadow: var(--shadow);
+    }
+
+    .terminal-card::after {
+      position: absolute;
+      inset: auto -18% -32% 22%;
+      height: 260px;
+      content: "";
+      background: radial-gradient(circle, rgba(65, 231, 255, 0.22), transparent 62%);
+    }
+
+    .terminal-top {
+      display: flex;
+      gap: 8px;
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .terminal-top span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .terminal-top span:nth-child(1) {
+      background: var(--coral);
+    }
+
+    .terminal-top span:nth-child(2) {
+      background: var(--yellow);
+    }
+
+    .terminal-top span:nth-child(3) {
+      background: var(--green);
+    }
+
+    .terminal-body {
+      position: relative;
+      z-index: 1;
+      padding: 24px;
+      font-family: "JetBrains Mono", monospace;
+      line-height: 1.7;
+    }
+
+    .terminal-body p {
+      margin-bottom: 10px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .accent {
+      color: var(--cyan);
+      font-weight: 800;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      width: min(1180px, calc(100% - 32px));
+      margin: -36px auto 100px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .stats-strip div {
+      padding: 24px;
+      background: rgba(9, 13, 22, 0.88);
+    }
+
+    .stats-strip span {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--cyan);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .stats-strip p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .section-heading {
+      margin-bottom: 32px;
+    }
+
+    .section-heading.split {
+      display: flex;
+      gap: 24px;
+      align-items: end;
+      justify-content: space-between;
+    }
+
+    .timeline,
+    .project-grid,
+    .skills-layout,
+    .two-column {
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .experience-card,
+    .project-card,
+    .skill-panel,
+    .two-column > div {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(18px);
+    }
+
+    .experience-card,
+    .project-card {
+      padding: 28px;
+    }
+
+    .experience-card p,
+    .project-card p,
+    .skill-panel p,
+    .two-column p,
+    .contact-section p {
+      color: #c3cfdd;
+      line-height: 1.7;
+    }
+
+    .experience-card ul {
+      display: grid;
+      gap: 10px;
+      padding-left: 20px;
+      margin: 18px 0 0;
+      color: #d9e4f2;
+      line-height: 1.65;
+    }
+
+    .experience-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      color: var(--green);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    #projects,
+    #skills,
+    .leadership,
+    .contact-section {
+      padding-top: 100px;
+    }
+
+    .project-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .project-card {
+      min-height: 280px;
+    }
+
+    .project-card.featured {
+      grid-row: span 2;
+      min-height: 100%;
+      background:
+        linear-gradient(160deg, rgba(65, 231, 255, 0.15), transparent 46%),
+        var(--panel-strong);
+    }
+
+    .project-kicker {
+      margin-bottom: 44px;
+      color: var(--green);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .repo-link {
+      min-height: 38px;
+      margin-top: 8px;
+      padding: 0 13px;
+      color: var(--green);
+      font-size: 0.88rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .tag-row span {
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #e6f1ff;
+      background: rgba(255, 255, 255, 0.07);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+    }
+
+    .skills-layout {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .skill-panel,
+    .two-column > div {
+      padding: 24px;
+    }
+
+    .two-column {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-section {
+      padding-bottom: 110px;
+    }
+
+    .contact-section h2 {
+      margin-bottom: 22px;
+    }
+
+    .contact-section p {
+      max-width: 680px;
+      font-size: 1.08rem;
+    }
+
+    @media (max-width: 880px) {
+      .site-header {
+        position: static;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        max-width: calc(100vw - 94px);
+        overflow-x: auto;
+      }
+
+      .hero,
+      .timeline,
+      .project-grid,
+      .skills-layout,
+      .two-column {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 42px;
+      }
+
+      .stats-strip {
+        grid-template-columns: 1fr 1fr;
+        margin-top: 0;
+      }
+
+      .project-card.featured {
+        grid-row: auto;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .site-header,
+      .section-shell,
+      .stats-strip {
+        width: min(100% - 22px, 1180px);
+      }
+
+      .site-header {
+        gap: 12px;
+      }
+
+      .brand {
+        flex: 0 0 auto;
+      }
+
+      h1 {
+        font-size: clamp(2.7rem, 16vw, 4.4rem);
+      }
+
+      h2 {
+        font-size: 2rem;
+      }
+
+      .stats-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .experience-card,
+      .project-card,
+      .terminal-body {
+        padding: 20px;
+      }
+
+      .section-heading.split {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <canvas id="matrix" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Shobita Bhardwaj home">
+      <span>SB</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell">
+      <div class="hero-copy">
+        <p class="eyebrow">Software developer // AI systems // Security pipelines</p>
+        <h1>Building intelligent, reliable software for real-world scale.</h1>
+        <p class="hero-text">
+          I am Shobita Bhardwaj, a Computer Engineering student at NIT Kurukshetra
+          and a software engineering intern with experience across Oracle and Microsoft.
+          I work where backend systems, AI automation, network security, and product craft meet.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">View Projects</a>
+          <a class="button secondary" href="mailto:bhardwajshobita58@gmail.com">Email Me</a>
+        </div>
+      </div>
+
+      <aside class="terminal-card" aria-label="Developer profile summary">
+        <div class="terminal-top">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="terminal-body">
+          <p><span class="muted">$</span> whoami</p>
+          <p class="accent">Shobita Bhardwaj</p>
+          <p><span class="muted">$</span> focus --current</p>
+          <p>RAG pipelines, backend systems, security, cloud automation</p>
+          <p><span class="muted">$</span> impact --latest</p>
+          <p>Reduced document processing from 7 hours to 7 minutes.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="stats-strip" aria-label="Portfolio highlights">
+      <div>
+        <span>9.13</span>
+        <p>CGPA at NIT Kurukshetra</p>
+      </div>
+      <div>
+        <span>800+</span>
+        <p>DSA problems solved</p>
+      </div>
+      <div>
+        <span>97.8%</span>
+        <p>RAG chunking accuracy achieved</p>
+      </div>
+      <div>
+        <span>99.9%+</span>
+        <p>Attack scenarios blocked by auth pipeline</p>
+      </div>
+    </section>
+
+    <section id="work" class="section-shell">
+      <div class="section-heading">
+        <p class="eyebrow">Experience</p>
+        <h2>Internships with production-grade engineering problems.</h2>
+      </div>
+
+      <div class="timeline">
+        <article class="experience-card">
+          <div class="experience-meta">
+            <span>Oracle</span>
+            <span>Jan 2026 - Present</span>
+          </div>
+          <h3>Software Engineering Intern</h3>
+          <p>
+            Developed a scalable RAG pipeline with recursive agentic chunking,
+            Oracle 26ai Vector Search, and multilingual-e5-base embeddings for
+            context-aware document retrieval.
+          </p>
+          <ul>
+            <li>Cut chunk generation time from 7 hours to 7 minutes using Codex SDK automation.</li>
+            <li>Improved chunking accuracy from 60.8% to 97.8%.</li>
+            <li>Worked on CI/CD automation, Kubernetes debugging, logs, metrics, and MCP server workflows.</li>
+          </ul>
+        </article>
+
+        <article class="experience-card">
+          <div class="experience-meta">
+            <span>Microsoft</span>
+            <span>Jun 2025 - Jul 2025</span>
+          </div>
+          <h3>Software Engineering Intern</h3>
+          <p>
+            Built a dataplane authorization layer for network and identity-based
+            checks that can block more than 99.9% of account compromise attacks in
+            common automated credential attack scenarios.
+          </p>
+          <ul>
+            <li>Integrated a UDP-based Network Metadata Endpoint for TLV metadata decoding and caching.</li>
+            <li>Implemented token validation, revocation checks, and policy enforcement.</li>
+            <li>Collaborated with cross-functional teams to validate end-to-end enforcement flows.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="section-shell">
+      <div class="section-heading split">
+        <div>
+          <p class="eyebrow">Projects</p>
+          <h2>Things I have built across AI, full-stack, and computer vision.</h2>
+        </div>
+        <a class="text-link" href="https://github.com/ShobitaBhardwaj" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card featured">
+          <div class="project-kicker">AI / Deep Learning</div>
+          <h3>Image Caption Generator</h3>
+          <p>
+            Image captioning model using Xception CNN for feature extraction and
+            an attention-based LSTM decoder on the Flickr8k dataset.
+          </p>
+          <div class="tag-row">
+            <span>Python</span>
+            <span>Keras</span>
+            <span>TensorFlow</span>
+            <span>Google Colab</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-kicker">Full Stack</div>
+          <h3>BLOG'O</h3>
+          <p>
+            MERN blog sharing platform with JWT authentication, authorization,
+            route protection, and a responsive Material UI interface.
+          </p>
+          <a class="repo-link" href="https://github.com/ShobitaBhardwaj/BLOG-O" target="_blank" rel="noreferrer">View Repo</a>
+          <div class="tag-row">
+            <span>MongoDB</span>
+            <span>Express</span>
+            <span>React</span>
+            <span>Node.js</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-kicker">Computer Vision</div>
+          <h3>Gesture Ping Pong</h3>
+          <p>
+            A gesture-controlled game that tracks hand movement and contours in
+            real time to replace traditional paddle input.
+          </p>
+          <a class="repo-link" href="https://github.com/ShobitaBhardwaj/Ping-Pong-Game" target="_blank" rel="noreferrer">View Repo</a>
+          <div class="tag-row">
+            <span>Python</span>
+            <span>OpenCV</span>
+            <span>NumPy</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="section-shell">
+      <div class="section-heading">
+        <p class="eyebrow">Stack</p>
+        <h2>Comfortable from model pipelines to backend services.</h2>
+      </div>
+
+      <div class="skills-layout">
+        <div class="skill-panel">
+          <h3>Languages</h3>
+          <p>C, C++, Python, C#, SQL, Bash</p>
+        </div>
+        <div class="skill-panel">
+          <h3>Backend & Databases</h3>
+          <p>Node.js, .NET, MongoDB, MySQL</p>
+        </div>
+        <div class="skill-panel">
+          <h3>Tools & Platforms</h3>
+          <p>GitHub, Kubernetes, Docker, Jenkins, GitLab, XAMPP, VS Code</p>
+        </div>
+        <div class="skill-panel">
+          <h3>AI Tooling</h3>
+          <p>Codex, Cline, Aider, Cursor, RAG systems, LLM automation</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell leadership">
+      <div class="section-heading">
+        <p class="eyebrow">Beyond Code</p>
+        <h2>Leadership, competitions, and consistent problem solving.</h2>
+      </div>
+
+      <div class="two-column">
+        <div>
+          <h3>Leadership</h3>
+          <p>Vice President, Technobyte Coding Club</p>
+          <p>Sponsorship Head, Technobyte Coding Club</p>
+          <p>Outreach Head, Colours Mental Health Club</p>
+        </div>
+        <div>
+          <h3>Achievements</h3>
+          <p>Semifinalist, Flipkart Grid 6.0 Information Security</p>
+          <p>Top 100 girls selected, Flipkart Runway'24</p>
+          <p>Top 30 team, Smart India Hackathon</p>
+          <p>98.97 percentile in JEE Mains</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section section-shell">
+      <p class="eyebrow">Contact</p>
+      <h2>Let us build something sharp.</h2>
+      <p>
+        I am open to software engineering roles, AI/backend projects, and teams
+        solving hard systems problems with thoughtful product execution.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:bhardwajshobita58@gmail.com">Email</a>
+        <a href="tel:+917347232418">Phone</a>
+        <a href="https://github.com/ShobitaBhardwaj" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/shobita-bhardwaj-327745264/" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const canvas = document.querySelector("#matrix");
+    const ctx = canvas.getContext("2d");
+    const glow = document.querySelector(".cursor-glow");
+
+    const codeTokens = ["AI", "RAG", "SQL", "C++", "JWT", "K8S", "API", "MCP", "LLM", "Git", "CNN", "Ops"];
+    let columns = [];
+    let width = 0;
+    let height = 0;
+
+    function resizeCanvas() {
+      const ratio = window.devicePixelRatio || 1;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * ratio);
+      canvas.height = Math.floor(height * ratio);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      columns = Array.from({ length: Math.ceil(width / 36) }, () => Math.random() * height);
+    }
+
+    function drawMatrix() {
+      ctx.fillStyle = "rgba(7, 9, 15, 0.12)";
+      ctx.fillRect(0, 0, width, height);
+      ctx.font = "700 13px JetBrains Mono, monospace";
+      ctx.fillStyle = "rgba(131, 255, 184, 0.72)";
+
+      columns.forEach((y, index) => {
+        const token = codeTokens[Math.floor(Math.random() * codeTokens.length)];
+        const x = index * 36;
+        ctx.fillText(token, x, y);
+        columns[index] = y > height + 40 ? Math.random() * -120 : y + 18;
+      });
+
+      requestAnimationFrame(drawMatrix);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("pointermove", (event) => {
+      glow.style.opacity = "1";
+      glow.style.left = `${event.clientX}px`;
+      glow.style.top = `${event.clientY}px`;
+    });
+
+    window.addEventListener("pointerleave", () => {
+      glow.style.opacity = "0";
+    });
+
+    resizeCanvas();
+    drawMatrix();
+  </script>
+</body>
+</html>
